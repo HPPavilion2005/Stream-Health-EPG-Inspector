@@ -1,0 +1,6 @@
+{
+  "name": "Stream Health & EPG Inspector",
+  "description": "Android Kotlin/Jetpack Compose (Material 3) Clean Architecture starter and interactive simulator for Stream Health probing, EPG timezone normalization, and battery-aware WorkManager scheduling by Remu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
