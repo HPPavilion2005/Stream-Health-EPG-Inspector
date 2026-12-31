@@ -25,7 +25,9 @@ android/
 ├── build.gradle.kts
 ├── settings.gradle.kts
 ├── gradle/
-│   └── libs.versions.toml
+│   ├── libs.versions.toml
+│   └── wrapper/
+│       └── gradle-wrapper.properties
 └── app/
     ├── build.gradle.kts
     └── src/main/
@@ -100,9 +102,13 @@ android/
 ## Cách mở và chạy
 
 1. Mở thư mục `android/` bằng **Android Studio** (Ladybug trở lên).
-2. Đồng bộ Gradle (`Sync Project with Gradle Files`).
-3. Chọn máy ảo hoặc thiết bị Android 8.0+ (API 26+) và nhấn **Run**.
-4. Bản MVP đi kèm `FakeInspectorRepository` với dữ liệu mẫu để trải nghiệm ngay 3 màn hình **Sources**, **EPG** và **Health Log**; sau đó có thể gắn trực tiếp `StreamInspectorDatabase`, `StreamProber` và `ConditionalEpgClient` vào `RoomInspectorRepository`.
+2. Dự án đã ghim sẵn **Gradle 8.13** (`gradle/wrapper/gradle-wrapper.properties`) để tương thích ổn định với **AGP 8.13.2** (tránh lỗi `InternalProblems` trên Gradle 9.6.0).
+3. Đồng bộ Gradle (`Sync Project with Gradle Files`).
+4. Chọn máy ảo hoặc thiết bị Android 8.0+ (API 26+) và nhấn **Run**.
+5. Bản MVP đi kèm `FakeInspectorRepository` với dữ liệu mẫu để trải nghiệm ngay 3 màn hình **Sources**, **EPG** và **Health Log**; sau đó có thể gắn trực tiếp `StreamInspectorDatabase`, `StreamProber` và `ConditionalEpgClient` vào `RoomInspectorRepository`.
+
+> **Lưu ý nếu Android Studio báo lỗi Gradle 9.6.0 (`agp_8x_incompatible`):**
+> Gradle 9.6 đã gỡ API nội bộ mà AGP 8.x sử dụng. Hãy mở **Settings → Build, Execution, Deployment → Build Tools → Gradle**, chọn **Gradle JDK 17+** và **Use Gradle from: `'gradle-wrapper.properties' file`** (hoặc chạy `gradlew wrapper --gradle-version=8.13`).
 
 ---
 

@@ -2,12 +2,12 @@ export interface AndroidSourceFile {
   path: string;
   displayName: string;
   layer: 'root' | 'gradle' | 'domain' | 'data' | 'worker' | 'ui';
-  language: 'kotlin' | 'toml' | 'xml' | 'markdown';
+  language: 'kotlin' | 'toml' | 'xml' | 'markdown' | 'properties';
   summary: string;
   content: string;
 }
 
-const rawAndroidModules = import.meta.glob('/android/**/*.{kt,kts,toml,xml}', {
+const rawAndroidModules = import.meta.glob('/android/**/*.{kt,kts,toml,xml,properties}', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -33,6 +33,7 @@ function detectLanguage(path: string): AndroidSourceFile['language'] {
   if (path.endsWith('.md')) return 'markdown';
   if (path.endsWith('.toml')) return 'toml';
   if (path.endsWith('.xml')) return 'xml';
+  if (path.endsWith('.properties')) return 'properties';
   return 'kotlin';
 }
 
@@ -66,7 +67,8 @@ const SUMMARIES: Record<string, string> = {
   'MainActivity.kt': 'Entry point Compose Edge-to-Edge.',
   'StreamInspectorApplication.kt': 'Khởi tạo WorkManager định kỳ khi mở app.',
   'AndroidManifest.xml': 'Quyền tối thiểu INTERNET & ACCESS_NETWORK_STATE, không giữ WAKE_LOCK thủ công.',
-  'libs.versions.toml': 'Quản lý phiên bản Compose, Room, WorkManager, OkHttp.',
+  'libs.versions.toml': 'Quản lý phiên bản AGP 8.13.2, Compose, Room, WorkManager, OkHttp.',
+  'gradle-wrapper.properties': 'Ghim Gradle 8.13 tương thích AGP 8.13.2 (tránh lỗi Gradle 9.6).',
   'build.gradle.kts': 'Cấu hình SDK 26..35, KSP Room và minify release.',
   'settings.gradle.kts': 'Cấu hình repository Gradle.',
 };
@@ -105,7 +107,9 @@ export const PROJECT_TREE_TEXT = `android/
 ├── build.gradle.kts
 ├── settings.gradle.kts
 ├── gradle/
-│   └── libs.versions.toml
+│   ├── libs.versions.toml
+│   └── wrapper/
+│       └── gradle-wrapper.properties
 └── app/
     ├── build.gradle.kts
     └── src/main/
