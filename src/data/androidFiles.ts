@@ -69,6 +69,7 @@ const SUMMARIES: Record<string, string> = {
   'AndroidManifest.xml': 'Quyền tối thiểu INTERNET & ACCESS_NETWORK_STATE, không giữ WAKE_LOCK thủ công.',
   'libs.versions.toml': 'Quản lý phiên bản AGP 8.13.2, Compose, Room, WorkManager, OkHttp.',
   'gradle-wrapper.properties': 'Ghim Gradle 8.13 tương thích AGP 8.13.2 (tránh lỗi Gradle 9.6).',
+  'gradle.properties': 'Cấu hình RAM Gradle (2GB), bật AndroidX và nonTransitiveRClass.',
   'build.gradle.kts': 'Cấu hình SDK 26..35, KSP Room và minify release.',
   'settings.gradle.kts': 'Cấu hình repository Gradle.',
 };
@@ -105,6 +106,7 @@ export const ANDROID_FILES: AndroidSourceFile[] = Object.entries(allEntries)
 
 export const PROJECT_TREE_TEXT = `android/
 ├── build.gradle.kts
+├── gradle.properties
 ├── settings.gradle.kts
 ├── gradle/
 │   ├── libs.versions.toml

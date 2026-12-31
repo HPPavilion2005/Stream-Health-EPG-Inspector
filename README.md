@@ -23,6 +23,7 @@
 ```text
 android/
 ├── build.gradle.kts
+├── gradle.properties
 ├── settings.gradle.kts
 ├── gradle/
 │   ├── libs.versions.toml
